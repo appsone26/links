@@ -12,8 +12,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 img{width:120px;height:120px;border-radius:28px}
 h1{margin:0;font-size:28px}
 p{margin:0;opacity:.85}
-a.b,span.b{display:block;width:260px;padding:14px;border-radius:14px;background:#7c3aed;color:#fff;text-decoration:none;font-weight:700}
-span.b.em{background:transparent;border:1px solid rgba(255,255,255,.35);font-weight:600}
+a.b{display:block;width:260px;padding:14px;border-radius:14px;background:#7c3aed;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
@@ -21,14 +20,12 @@ span.b.em{background:transparent;border:1px solid rgba(255,255,255,.35);font-wei
 <h1>Mundo Pinball</h1>
 <p id="msg">Escolha sua loja:</p>
 <a class="b" id="ios" href="https://apps.apple.com/app/id6840510293">Baixar na App Store</a>
-<span class="b em" id="and">Google Play: em breve</span>
+<a class="b" id="and" href="https://play.google.com/store/apps/details?id=br.com.appsone.pinball">Baixar no Google Play</a>
 <script>
 var ua=navigator.userAgent||"";
 var isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 var isAnd=/Android/i.test(ua);
-/* Google Play ainda em analise: no Android a pagina fica parada e avisa. Quando aprovar, voltar ao padrao da Trilha. */
-var url=isIOS?document.getElementById("ios").href:null;
-if(isAnd){document.getElementById("msg").textContent="No Android, o Mundo Pinball chega em breve ao Google Play.";}
+var url=isIOS?document.getElementById("ios").href:(isAnd?document.getElementById("and").href:null);
 if(url){document.getElementById("msg").textContent="Abrindo a loja...";setTimeout(function(){location.replace(url)},400);}
 </script>
 </body>
